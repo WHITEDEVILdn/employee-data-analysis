@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HR Employee Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Employee Data Analysis and HR Dashboard</h1>
+    <p>Sample data of 120 fictional employees. Changes are saved in this browser.</p>
+  </div>
+  <div class="actions">
+    <button id="addBtn" class="primary">Add employee</button>
+    <button id="exportBtn">Export CSV</button>
+    <button id="resetBtn" class="quiet">Reset sample data</button>
+  </div>
+</header>
+
+<main>
+  <section class="kpis" aria-label="Key numbers">
+    <div><span id="kTotal">0</span><small>Total employees</small></div>
+    <div><span id="kActive">0</span><small>Active employees</small></div>
+    <div><span id="kResigned">0</span><small>Resigned employees</small></div>
+    <div><span id="kSalary">0</span><small>Average salary (INR)</small></div>
+    <div><span id="kAttr">0%</span><small>Attrition rate</small></div>
+    <div><span id="kAtt">0%</span><small>Average attendance</small></div>
+  </section>
+
+  <section class="charts" aria-label="Charts">
+    <figure><figcaption>Employees by department</figcaption><div class="box"><canvas id="cDept"></canvas></div></figure>
+    <figure><figcaption>Gender distribution</figcaption><div class="box"><canvas id="cGender"></canvas></div></figure>
+    <figure><figcaption>Performance rating (1 to 5)</figcaption><div class="box"><canvas id="cRating"></canvas></div></figure>
+    <figure><figcaption>Attrition by department (%)</figcaption><div class="box"><canvas id="cAttr"></canvas></div></figure>
+  </section>
+
+  <section class="records" aria-label="Employee records">
+    <div class="filters">
+      <label>Search<input id="fSearch" type="search" placeholder="Name, ID or job role"></label>
+      <label>Department<select id="fDept"><option value="">All</option></select></label>
+      <label>Status<select id="fStatus"><option value="">All</option><option>Active</option><option>Resigned</option></select></label>
+      <label>Gender<select id="fGender"><option value="">All</option><option>Male</option><option>Female</option></select></label>
+      <button id="clearBtn" class="quiet">Clear filters</button>
+    </div>
+    <p id="count" class="count" aria-live="polite"></p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr id="head"></tr></thead>
+        <tbody id="body"></tbody>
+      </table>
+    </div>
+    <p id="empty" class="empty" hidden>No employees match these filters. Clear the filters or add a new employee.</p>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <form id="form" method="dialog" novalidate>
+    <h2 id="dlgTitle">Add employee</h2>
+    <div class="grid">
+      <label>Employee ID<input name="id" readonly></label>
+      <label>Employee name<input name="name" required></label>
+      <label>Gender<select name="gender"><option>Male</option><option>Female</option></select></label>
+      <label>Age<input name="age" type="number" min="18" max="65" required></label>
+      <label>Department<select name="department"></select></label>
+      <label>Job role<input name="role" required></label>
+      <label>Joining date<input name="joiningDate" type="date" required></label>
+      <label>Salary (INR per year)<input name="salary" type="number" min="100000" required></label>
+      <label>Experience (years)<input name="experience" type="number" min="0" max="45" step="0.5" required></label>
+      <label>Attendance (%)<input name="attendance" type="number" min="0" max="100" step="0.1" required></label>
+      <label>Performance rating<select name="rating"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      <label>Employment status<select name="status"><option>Active</option><option>Resigned</option></select></label>
+    </div>
+    <p id="err" class="err" role="alert"></p>
+    <div class="actions end">
+      <button type="button" id="cancelBtn" class="quiet">Cancel</button>
+      <button type="submit" class="primary">Save employee</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
